@@ -100,7 +100,7 @@ function prepare() {
   return ready;
 }
 
-export async function posterPdf(days, copies) {
+export async function posterPdf(days) {
   await prepare();
   const { PDFDocument, rgb, setLineJoin, LineJoinStyle, LineCapStyle } = window.PDFLib;
   const pdf = await PDFDocument.create();
@@ -125,6 +125,5 @@ export async function posterPdf(days, copies) {
       page.drawText(i.value, { x, y, size: i.pt, font: fonts[i.font], color: color(i.color) });
     }
   }
-  for (let n = 1; n < copies; n++) pdf.addPage((await pdf.copyPages(pdf, [0]))[0]);
   return new Blob([await pdf.save()], { type: "application/pdf" });
 }

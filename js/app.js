@@ -3,14 +3,14 @@ import { ICONS, EMBLEM, iconSvg, shapesToSvg } from "./icons.js";
 import { posterSvg, posterPdf, loadPosterFonts } from "./poster.js";
 
 const $ = id => document.getElementById(id);
-const CACHE = "arcadia-pocasie", COPIES = "arcadia-kopie";
+const CACHE = "arcadia-pocasie";
 const HOUR = 3600e3, CHOICES = 6;
 const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* bez úložiska */ } };
 
 const state = {
   forecast: null, savedAt: 0, expires: 0, loading: false, failed: false,
-  today: local(new Date()).day, offset: 1, copies: 3,
+  today: local(new Date()).day, offset: 1,
   edits: new Map(), // ručné úpravy podľa dátumu
   noteUntil: 0,     // dokedy ukazovať odpoveď na tlačidlo Obnoviť
   picking: null,    // riadok s otvoreným výberom piktogramu
@@ -83,7 +83,6 @@ function drawRows() {
 
 function drawPoster() {
   $("poster").innerHTML = posterSvg(shown());
-  $("copies").value = state.copies;
 }
 function draw() { drawStatus(); drawChoices(); drawRows(); drawPoster(); }
 const focusRow = (n, selector) => $("rows").querySelector(`[data-row="${n}"] ${selector}`)?.focus();
@@ -164,7 +163,6 @@ $("poster").addEventListener("click", e => {
   $("rows").querySelector("[aria-pressed=true]").focus({ preventScroll: true });
 });
 
-$("copies").addEventListener("change", e => { state.copies = Number(e.target.value); write(COPIES, state.copies); });
 $("reload").addEventListener("click", () => {
   if (state.forecast && !state.failed && Date.now() < state.expires) {
     state.noteUntil = Date.now() + 8000;
@@ -182,7 +180,7 @@ $("download").addEventListener("click", async () => {
   const button = $("download"), days = shown();
   button.disabled = true; button.textContent = "Pripravujem PDF…";
   try {
-    const url = URL.createObjectURL(await posterPdf(days, state.copies));
+    const url = URL.createObjectURL(await posterPdf(days));
     const link = Object.assign(document.createElement("a"), { href: url, download: `pocasie-${days[0].day}.pdf` });
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60e3);
@@ -193,7 +191,7 @@ $("download").addEventListener("click", async () => {
   button.disabled = false; button.textContent = "Stiahnuť PDF";
 });
 $("print").addEventListener("click", () => { if (complete()) window.print(); });
-addEventListener("beforeprint", () => { $("sheets").innerHTML = posterSvg(shown()).repeat(state.copies); });
+addEventListener("beforeprint", () => { $("sheets").innerHTML = posterSvg(shown()); });
 addEventListener("afterprint", () => { $("sheets").innerHTML = ""; });
 
 // Stránka môže ostať otvorená: o polnoci prejde na nový deň, predpoveď si obnovuje sama.
@@ -210,9 +208,8 @@ setInterval(tick, 5 * 60e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 
 // ---------- štart ----------
-const cached = read(CACHE), copies = read(COPIES);
+const cached = read(CACHE);
 if (cached?.forecast?.properties?.timeseries) Object.assign(state, cached);
-if (copies >= 1 && copies <= 5) state.copies = copies;
 $("emblem").innerHTML = shapesToSvg(EMBLEM);
 draw();
 load();
