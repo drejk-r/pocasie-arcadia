@@ -18,14 +18,15 @@ export function addDays(day, n) {
 }
 
 export function iconFor(code = "") {
-  if (code.includes("thunder")) return "storm";
+  if (code.includes("thunder")) return code.startsWith("heavy") ? "heavystorm" : "storm";
   if (code.includes("sleet")) return "sleet";
-  if (code.includes("snow")) return "snow";
-  if (code.includes("rain")) return "rain";
+  const light = code.startsWith("light");
+  if (code.includes("snow")) return light ? "lightsnow" : "snow";
+  if (code.includes("rain")) return light ? "drizzle" : "rain";
   if (code.startsWith("fog")) return "fog";
   if (code.startsWith("clearsky")) return "sun";
   if (code.startsWith("fair") || code.startsWith("partly")) return "partly";
-  return "cloud";
+  return "overcast";
 }
 
 // Najvyššia teplota dňa a počasie cez deň (približne 7:00 až 19:00).

@@ -3,7 +3,7 @@ import { ICONS, EMBLEM, shapesToSvg } from "./icons.js";
 
 export const WISH = "Arcadia Team Wishes You a Nice Day!";
 export const FOOTER = "Friendly luxury";
-const INK = "#513628", GREY = "#9a948f", RULE = "#aaa49e", EMBLEM_INK = "#8d867f";
+const INK = "#513628", BEIGE = "#b9b19e";
 const PT = 25.4 / 72;
 const FONTS = {
   serif: { family: "Crimson Text", weight: 400, file: "fonts/CrimsonText-Regular.ttf" },
@@ -37,25 +37,27 @@ function layout(days) {
   const art = (shapes, x, y, size, color = INK, slot) => items.push({ type: "art", shapes, x, y, size, color, slot });
   const rule = y => items.push({ type: "rule", x: 80, y, width: 50 });
   const weather = (d, cx, cy, size, gap, pt, font, slot) => {
-    const label = tempText(d.temp), width = size + gap + measure(label, font, pt), left = cx - width / 2;
-    art(ICONS[d.icon].shapes, left, cy - size / 2, size, INK, slot);
-    items.push({ type: "text", x: left + size + gap, y: cy + pt * PT * .36, pt, value: label, font, color: INK });
+    const icon = ICONS[d.icon], drawn = icon.width / 100 * size, label = tempText(d.temp);
+    const left = cx - (drawn + gap + measure(label, font, pt)) / 2;
+    art(icon.shapes, left - (size - drawn) / 2, cy - size / 2, size, INK, slot);
+    items.push({ type: "text", x: left + drawn + gap, y: cy + pt * PT * .36, pt, value: label, font, color: INK });
   };
 
-  art(EMBLEM, 93.5, 15, 23, EMBLEM_INK);
-  rule(49.5);
-  text(105, 74, 44, [["WEATHER FORECAST", "serif"]]);
-  rule(89.5);
-  text(105, 111, 27, [[`${weekday(days[0].day)}, `, "regular"], [longDate(days[0].day), "semi"]]);
-  weather(days[0], 105, 147, 42, 6, 52, "bold", 0);
+  // Polohy a veľkosti podľa pôvodnej prezentácie, prepočítané na A4.
+  art(EMBLEM, 94.4, 11.7, 21.2, BEIGE);
+  rule(42.5);
+  text(105, 64.4, 44.5, [["WEATHER FORECAST", "serif"]]);
+  rule(75);
+  text(105, 104, 31, [[`${weekday(days[0].day)}, `, "regular"], [longDate(days[0].day), "semi"]]);
+  weather(days[0], 105, 149, 40, 5, 62, "bold", 0);
   days.slice(1).forEach((d, n) => {
     const x = 14 + 182 * (n + .5) / 3;
-    text(x, 185, 20, [[weekday(d.day), "regular"]]);
-    weather(d, x, 203, 25, 2, 19, "semi", n + 1);
+    text(x, 195, 23, [[weekday(d.day), "regular"]]);
+    weather(d, x, 214, 25, 3, 23, "semi", n + 1);
   });
-  text(105, 236, 23, [[WISH, "serif"]]);
-  rule(250.5);
-  text(105, 269.5, 23, [[FOOTER, "serif"]], GREY);
+  text(105, 247.7, 26.5, [[WISH, "serif"]]);
+  rule(264.5);
+  text(105, 281, 27, [[FOOTER, "serif"]], BEIGE);
   return items;
 }
 
@@ -63,10 +65,10 @@ const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export function posterSvg(days) {
   const body = layout(days).map(i => {
-    if (i.type === "rule") return `<path d="M${i.x} ${i.y}h${i.width}" stroke="${RULE}" stroke-width=".3"/>`;
+    if (i.type === "rule") return `<path d="M${i.x} ${i.y}h${i.width}" stroke="${BEIGE}" stroke-width=".3"/>`;
     if (i.type === "art") {
       const slot = i.slot === undefined ? "" : ` class="slot" data-slot="${i.slot}"`;
-      return `<g${slot} transform="translate(${i.x} ${i.y}) scale(${i.size / 100})"><rect width="100" height="100" fill="transparent"/>${shapesToSvg(i.shapes, i.color, "#fff")}</g>`;
+      return `<g${slot} transform="translate(${i.x} ${i.y}) scale(${i.size / 100})"><rect width="100" height="100" fill="transparent"/>${shapesToSvg(i.shapes, i.color)}</g>`;
     }
     const f = FONTS[i.font];
     return `<text x="${i.x}" y="${i.y}" font-size="${i.pt * PT}" font-family="${f.family}" font-weight="${f.weight}" fill="${i.color}" xml:space="preserve">${escape(i.value)}</text>`;
@@ -112,11 +114,11 @@ export async function posterPdf(days, copies) {
   for (const i of layout(days)) {
     const x = i.x * mm, y = (297 - i.y) * mm;
     if (i.type === "rule") {
-      page.drawLine({ start: { x, y }, end: { x: x + i.width * mm, y }, thickness: .3 * mm, color: color(RULE) });
+      page.drawLine({ start: { x, y }, end: { x: x + i.width * mm, y }, thickness: .3 * mm, color: color(BEIGE) });
     } else if (i.type === "art") {
       for (const s of i.shapes) page.drawSvgPath(s.d, {
         x, y, scale: i.size / 100 * mm,
-        color: s.fill === "ink" ? color(i.color) : s.fill === "paper" ? rgb(1, 1, 1) : undefined,
+        color: s.fill ? color(i.color) : undefined,
         borderColor: s.w ? color(i.color) : undefined, borderWidth: s.w ?? 0, borderLineCap: LineCapStyle.Round,
       });
     } else {

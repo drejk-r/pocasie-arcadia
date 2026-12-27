@@ -11,7 +11,7 @@
 @font-face { font-family: "Open Sans"; font-weight: 600; src: url("fonts/OpenSans-600.ttf"); }
 @font-face { font-family: "Open Sans"; font-weight: 700; src: url("fonts/OpenSans-700.ttf"); }
 
-:root { --gold: #b08431; --gold-text: #8a6417; --taupe: #d8d2c5; --taupe-light: #f3f0ea; --brown: #38261a; --muted: #6b6459; --olive: #241f0b; --paper: #fff; color-scheme: light; }
+:root { --gold: #b08431; --gold-text: #8a6417; --taupe: #d8d2c5; --taupe-light: #f3f0ea; --brown: #38261a; --muted: #6b6459; --olive: #241f0b; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: var(--brown); font: 400 15px/1.5 "Inter", "Segoe UI", sans-serif; }
 button, select, input { font: inherit; color: inherit; }
@@ -21,7 +21,7 @@ button:disabled { cursor: default; opacity: .6; }
 :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
 
 header { padding: 22px 20px 18px; text-align: center; }
-#emblem { width: 60px; height: 60px; color: #8d867f; }
+#emblem { width: 60px; height: 60px; color: #b9b19e; }
 h1 { margin: 6px 0 6px; font: 400 30px/1.25 "Merriweather", Georgia, serif; color: var(--gold-text); }
 #status { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 9px; color: var(--muted); }
 #status i { width: 9px; height: 9px; border-radius: 50%; background: #4f8a4c; flex: none; }
@@ -47,8 +47,8 @@ legend, h2 { margin: 0 0 12px; padding: 0; font: 700 18px/1.4 "Merriweather", Ge
 .choice small, .row small { color: var(--muted); font-size: 13px; }
 .choice svg { width: 40px; height: 40px; margin: 5px 0 3px; }
 .choice em { font-style: normal; }
-.choice:hover span { --paper: var(--taupe-light); background: var(--paper); }
-.choice input:checked + span { --paper: var(--gold-text); background: var(--paper); color: #fff; }
+.choice:hover span { background: var(--taupe-light); }
+.choice input:checked + span { background: var(--gold-text); color: #fff; }
 .choice input:checked + span small { color: #fff; }
 .choice input:focus-visible + span { outline: 2px solid var(--brown); outline-offset: 2px; }
 
@@ -60,13 +60,13 @@ legend, h2 { margin: 0 0 12px; padding: 0; font: 700 18px/1.4 "Merriweather", Ge
 .pick svg { width: 44px; height: 44px; }
 .pick i { width: 7px; height: 7px; border: solid var(--gold-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .pick[aria-expanded=true] i { transform: translateY(2px) rotate(225deg); }
-.pick:hover, .temp button:hover, .icons button:hover, #print:hover { --paper: var(--taupe-light); background: var(--paper); }
+.pick:hover, .temp button:hover, .icons button:hover, #print:hover { background: var(--taupe-light); }
 .temp { display: flex; align-items: center; border: 1px solid var(--taupe); height: 52px; }
 .temp button { width: 42px; height: 100%; border: 0; background: none; font-size: 20px; color: var(--gold-text); }
 .temp input { width: 38px; height: 100%; border: 0; padding: 0; text-align: right; font-size: 18px; font-weight: 600; background: none; font-variant-numeric: tabular-nums; }
 .temp span { padding-left: 4px; color: var(--muted); }
 .undo { border: 0; background: none; padding: 8px 0; color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
-.icons { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 4px 0 6px; }
+.icons { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 4px 0 6px; }
 .icons button { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px; border: 1px solid transparent; background: none; font-size: 13px; line-height: 1.3; }
 .icons svg { width: 46px; height: 46px; }
 .icons [aria-pressed=true] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }

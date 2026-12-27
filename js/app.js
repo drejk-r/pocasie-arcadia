@@ -26,7 +26,7 @@ function weather(day) {
   const base = daily(state.forecast, day), edit = state.edits.get(day);
   return {
     day, known: Boolean(base) || edit?.temp !== undefined, edited: Boolean(edit),
-    temp: edit?.temp ?? base?.temp ?? null, icon: edit?.icon ?? base?.icon ?? "cloud",
+    temp: edit?.temp ?? base?.temp ?? null, icon: edit?.icon ?? base?.icon ?? "overcast",
   };
 }
 const shown = () => [0, 1, 2, 3].map(n => weather(addDays(state.today, state.offset + n)));

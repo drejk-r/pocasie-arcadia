@@ -16,9 +16,9 @@ const data = { properties: { timeseries: [
 ] } };
 
 test("denné maximum a počasie cez deň", () => {
-  assert.deepEqual(daily(data, "2026-12-28"), { temp: 7, icon: "rain" });
+  assert.deepEqual(daily(data, "2026-12-28"), { temp: 7, icon: "drizzle" });
   assert.ok(Object.is(daily(data, "2026-12-29").temp, 0));
-  assert.equal(daily(data, "2026-12-29").icon, "storm");
+  assert.equal(daily(data, "2026-12-29").icon, "heavystorm");
 });
 test("chýbajúci deň", () => {
   assert.equal(daily(data, "2027-01-20"), null);
@@ -30,5 +30,5 @@ test("dátumy v Bratislave", () => {
   assert.equal(addDays("2026-03-28", 1), "2026-03-29");
 });
 test("piktogramy", () => {
-  assert.deepEqual(["clearsky_day", "fair_day", "cloudy", "fog", "sleet", "snow"].map(iconFor), ["sun", "partly", "cloud", "fog", "sleet", "snow"]);
+  assert.deepEqual(["clearsky_day", "fair_day", "cloudy", "fog", "sleet", "snow"].map(iconFor), ["sun", "partly", "overcast", "fog", "sleet", "snow"]);
 });
