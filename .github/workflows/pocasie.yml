@@ -2,8 +2,8 @@ name: Počasie mailom
 
 on:
   schedule:
-    # 7:43, aby mail prišiel do ôsmej. GitHub býva o celej hodine preťažený.
-    - cron: "43 7 * * *"
+    # 18:43, aby mail prišiel okolo siedmej večer. GitHub býva o celej hodine preťažený.
+    - cron: "43 18 * * *"
       timezone: "Europe/Bratislava"
   workflow_dispatch:
     inputs:

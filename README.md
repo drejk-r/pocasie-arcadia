@@ -1,6 +1,6 @@
 # Počasie Arcadia
 
-Každé ráno vyrobí A4 s predpoveďou pre Bratislavu (hore zajtrajšok, dole ďalšie 3 dni) a pošle ju ako PDF na mail. Beží na GitHub Actions, žiadny počítač nemusí byť zapnutý.
+Každý večer okolo 19:00 vyrobí A4 s predpoveďou pre Bratislavu (hore zajtrajšok, dole ďalšie 3 dni) a pošle ju ako PDF na mail. Beží na GitHub Actions, žiadny počítač nemusí byť zapnutý.
 
 ## Nastavenie
 Settings → Secrets and variables → Actions → New repository secret:
