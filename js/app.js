@@ -12,12 +12,14 @@ const state = {
   forecast: null, savedAt: 0, expires: 0, loading: false, failed: false,
   today: local(new Date()).day, offset: 1, copies: 3,
   edits: new Map(), // ručné úpravy podľa dátumu
+  noteUntil: 0,     // dokedy ukazovať odpoveď na tlačidlo Obnoviť
   picking: null,    // riadok s otvoreným výberom piktogramu
 };
 const slovak = (day, options) => new Intl.DateTimeFormat("sk-SK", { timeZone: "UTC", ...options }).format(new Date(`${day}T12:00:00Z`));
 const shortDate = day => `${Number(day.slice(8))}. ${Number(day.slice(5, 7))}.`;
 const minus = t => String(t).replace("-", "−");
 const capital = s => s[0].toUpperCase() + s.slice(1);
+const clock = time => new Date(time).toLocaleTimeString("sk-SK", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
 const dayName = n => ["Dnes", "Zajtra", "Pozajtra"][n];
 
 function weather(day) {
@@ -44,6 +46,8 @@ function drawStatus() {
   else if (state.failed) [level, message] = ["warn", `Obnova sa nepodarila. Platí predpoveď stiahnutá ${time}.`];
   else if (days.some(d => !d.known)) [level, message] = ["warn", "Pre niektorý deň predpoveď chýba. Doplňte ho ručne."];
   else if (state.offset === 0 && local(new Date()).hour >= 14) [level, message] = ["warn", "Pri dnešku je teplota už len maximum na zvyšok dňa."];
+  if (level === "ok" && Date.now() < state.noteUntil) message = `Máte najnovšiu predpoveď. Ďalšia bude k dispozícii po ${clock(state.expires)}.`;
+  if (state.loading && state.forecast) [level, message] = ["wait", "Sťahujem predpoveď…"];
   $("status").dataset.level = level;
   if ($("statusText").textContent !== message) $("statusText").textContent = message;
   $("reload").disabled = state.loading;
@@ -97,7 +101,8 @@ async function load() {
     const forecast = await response.json();
     if (!forecast.properties?.timeseries?.length) throw new Error("Prázdna predpoveď");
     const savedAt = Date.now();
-    const expires = Math.max(Date.parse(response.headers.get("Expires")) || 0, savedAt + HOUR / 2);
+    // Dovtedy služba novšie dáta nemá a prosí, aby sme sa znova nepýtali.
+    const expires = Date.parse(response.headers.get("Expires")) || savedAt + HOUR / 2;
     Object.assign(state, { forecast, savedAt, expires, failed: false });
     write(CACHE, { forecast, savedAt, expires });
   } catch (error) {
@@ -160,7 +165,13 @@ $("poster").addEventListener("click", e => {
 });
 
 $("copies").addEventListener("change", e => { state.copies = Number(e.target.value); write(COPIES, state.copies); });
-$("reload").addEventListener("click", load);
+$("reload").addEventListener("click", () => {
+  if (state.forecast && !state.failed && Date.now() < state.expires) {
+    state.noteUntil = Date.now() + 8000;
+    setTimeout(drawStatus, 8100);
+    drawStatus();
+  } else load();
+});
 
 function complete() {
   $("problem").textContent = shown().some(d => d.temp === null) ? "Najprv doplňte chýbajúcu teplotu." : "";
