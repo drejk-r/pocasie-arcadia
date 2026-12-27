@@ -22,12 +22,11 @@ export const ICONS = {
   snow: { name: "Sneženie", shapes: [cloud(), flake(30, 75), flake(50, 87), flake(70, 75)] },
 };
 
-// Ornament zo šablóny recepcie.
+// Logo zo šablóny recepcie, prekreslené podľa fotky.
 export const EMBLEM = [
-  line(circle(50, 50, 47), 2.6), line(circle(50, 50, 37), 2.2),
-  line("M23.8 23.800L16.8 16.800M76.2 23.800L83.2 16.800M23.8 76.200L16.8 83.200M76.2 76.200L83.2 83.2", 4),
-  line("M50 14C40 23 41 34 50 42L58 50C66 59 77 60 86 50M86 50C77 40 66 41 58 50L50 58C41 66 40 77 50 86"
-    + "M50 86C60 77 59 66 50 58L42 50C34 41 23 40 14 50M14 50C23 60 34 59 42 50L50 42C59 34 60 23 50 14", 1.8),
+  line(circle(50, 50, 47), 2.6), line(circle(50, 50, 37.6), 2.6),
+  line("M22.07 22.07L18.11 18.11M77.93 22.07L81.89 18.11M22.07 77.93L18.11 81.89M77.93 77.93L81.89 81.89", 4.2),
+  line("M50 14.3C42 22.5 42 35 50 42.8L57.2 50C65 58 77.5 58 85.7 50M85.7 50C77.5 42 65 42 57.2 50L50 57.2C42 65 42 77.5 50 85.7M50 85.7C58 77.5 58 65 50 57.2L42.8 50C35 42 22.5 42 14.3 50M14.3 50C22.5 58 35 58 42.8 50L50 42.8C58 35 58 22.5 50 14.3", 1.6),
 ];
 
 export function shapesToSvg(shapes, ink = "currentColor", paper = "none") {
