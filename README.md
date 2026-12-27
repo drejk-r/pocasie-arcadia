@@ -1,5 +1,7 @@
 # Počasie pre hostí
 
+**Stránka: [drejk-r.github.io/pocasie-arcadia](https://drejk-r.github.io/pocasie-arcadia/)**
+
 Stránka pre recepciu: ukáže predpoveď pre Bratislavu na hotovom plagáte A4 a stiahne ho ako PDF alebo vytlačí.
 
 - Vyberieš, ktorý deň je hore (predvolený je zajtrajšok), dole sú ďalšie 3 dni.
