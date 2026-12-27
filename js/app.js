@@ -1,6 +1,6 @@
-import { API, TZ, local, addDays, daily } from "./forecast.js";
-import { ICONS, EMBLEM, iconSvg, shapesToSvg } from "./icons.js";
-import { posterSvg, posterPdf, loadPosterFonts } from "./poster.js";
+import { API, TZ, local, addDays, daily } from "./forecast.js?v=44e03e851f";
+import { ICONS, EMBLEM, iconSvg, shapesToSvg } from "./icons.js?v=44e03e851f";
+import { posterSvg, posterPdf, loadPosterFonts } from "./poster.js?v=44e03e851f";
 
 const $ = id => document.getElementById(id);
 const CACHE = "arcadia-pocasie";
@@ -212,5 +212,6 @@ const cached = read(CACHE);
 if (cached?.forecast?.properties?.timeseries) Object.assign(state, cached);
 $("emblem").innerHTML = shapesToSvg(EMBLEM);
 draw();
+window.appStarted = true;
 load();
 loadPosterFonts().then(drawPoster, console.error);
