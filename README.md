@@ -1,4 +1,4 @@
-# Predpoveď počasia
+# Počasie
 
 **Stránka: [drejk-r.github.io/pocasie-arcadia](https://drejk-r.github.io/pocasie-arcadia/)**
 
