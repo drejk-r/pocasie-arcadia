@@ -56,7 +56,6 @@ function layout(days) {
   text(105, 236, 23, [[WISH, "serif"]]);
   rule(250.5);
   text(105, 269.5, 23, [[FOOTER, "serif"]], GREY);
-  text(105, 285.5, 7, [["Weather data: MET Norway (CC BY 4.0), adapted", "regular"]], "#77716c");
   return items;
 }
 
