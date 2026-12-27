@@ -3,7 +3,7 @@ import { ICONS, EMBLEM, shapesToSvg } from "./icons.js";
 
 export const WISH = "Arcadia Team Wishes You a Nice Day!";
 export const FOOTER = "Friendly luxury";
-const INK = "#2b2725", GREY = "#9a948f", RULE = "#aaa49e", EMBLEM_INK = "#8d867f";
+const INK = "#513628", GREY = "#9a948f", RULE = "#aaa49e", EMBLEM_INK = "#8d867f";
 const PT = 25.4 / 72;
 const FONTS = {
   serif: { family: "Crimson Text", weight: 400, file: "fonts/CrimsonText-Regular.ttf" },
