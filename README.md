@@ -1,24 +1,11 @@
-# Počasie Arcadia
+# Počasie pre hostí
 
-Každý večer okolo 19:00 vyrobí A4 s predpoveďou pre Bratislavu (hore zajtrajšok, dole ďalšie 3 dni) a pošle ju ako PDF na mail. Beží na GitHub Actions, žiadny počítač nemusí byť zapnutý.
+Stránka pre recepciu: ukáže predpoveď pre Bratislavu na hotovom plagáte A4 a stiahne ho ako PDF alebo vytlačí.
 
-## Nastavenie
-Settings → Secrets and variables → Actions → New repository secret:
+- Vyberieš, ktorý deň je hore (predvolený je zajtrajšok), dole sú ďalšie 3 dni.
+- Piktogram aj teplotu môžeš zmeniť. **Vrátiť** obnoví hodnotu z predpovede.
+- Predpoveď sa sťahuje pri otvorení a potom každú hodinu. Stránka upozorní, keď je stará.
 
-| Názov | Hodnota |
-|---|---|
-| `MAIL_USER` | Gmail adresa, z ktorej sa posiela |
-| `MAIL_PASSWORD` | heslo aplikácie z https://myaccount.google.com/apppasswords (nie bežné heslo) |
-| `MAIL_TO` | príjemca, viacerí oddelení čiarkou |
+Obyčajné HTML, CSS a JavaScript bez inštalácie, beží na GitHub Pages. Texty a rozloženie plagátu sú v `js/poster.js`, piktogramy v `js/icons.js`. Testy: `npm test`.
 
-## Skúška
-Actions → Počasie mailom → Run workflow. Bez zaškrtnutia iba vyrobí PDF (na stiahnutie dole v behu), so zaškrtnutím ho aj pošle.
-
-## Zmeny
-- Čas: `.github/workflows/pocasie.yml`
-- Deň hore, počet strán, texty: začiatok súboru `pocasie.py`
-- Logo: ulož `logo.png` vedľa `pocasie.py`
-
-Keď predpoveď chýba alebo je stará, mail sa nepošle a beh skončí chybou.
-
-Dáta: [MET Norway](https://api.met.no/), CC BY 4.0. Písma: Open Sans a Crimson Text, licencia OFL v priečinku `fonts`.
+Dáta: [MET Norway](https://api.met.no/), CC BY 4.0. Písma (OFL): Open Sans, Crimson Text, Merriweather, Inter. PDF: pdf-lib a fontkit (MIT).
