@@ -1,5 +1,5 @@
 // Plagát A4. Rozloženie je opísané raz v milimetroch a kreslí sa do SVG aj do PDF.
-import { ICONS, EMBLEM, shapesToSvg } from "./icons.js?v=44e03e851f";
+import { ICONS, EMBLEM, shapesToSvg } from "./icons.js?v=29ba5debc4";
 
 export const WISH = "Arcadia Team Wishes You a Nice Day!";
 export const FOOTER = "Friendly luxury";

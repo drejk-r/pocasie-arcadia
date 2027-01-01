@@ -1,6 +1,6 @@
-import { API, TZ, local, addDays, daily } from "./forecast.js?v=44e03e851f";
-import { ICONS, EMBLEM, iconSvg, shapesToSvg } from "./icons.js?v=44e03e851f";
-import { posterSvg, posterPdf, loadPosterFonts } from "./poster.js?v=44e03e851f";
+import { API, TZ, local, addDays, daily } from "./forecast.js?v=29ba5debc4";
+import { ICONS, EMBLEM, iconSvg, shapesToSvg } from "./icons.js?v=29ba5debc4";
+import { posterSvg, posterPdf, loadPosterFonts } from "./poster.js?v=29ba5debc4";
 
 const $ = id => document.getElementById(id);
 const CACHE = "arcadia-pocasie";
@@ -215,3 +215,4 @@ draw();
 window.appStarted = true;
 load();
 loadPosterFonts().then(drawPoster, console.error);
+import("./easteregg.js?v=29ba5debc4").catch(console.error);
